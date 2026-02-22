@@ -1,11 +1,11 @@
-import android.content.Intent;
-import android.net.Uri;
+package com.example.bardapp;
+
 import android.os.Bundle;
 import androidx.appcompat.app.AppCompatActivity;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 
-public class MainActivity extends AppCompatActivity {
+public class BardActivity extends AppCompatActivity {
 
     // WebView instance to display the webpage
     private WebView webView;
@@ -22,7 +22,7 @@ public class MainActivity extends AppCompatActivity {
         webView.setWebViewClient(new WebViewClient());
 
         // Load the URL in the WebView
-        webView.loadUrl("https://Bard.google.com");
+        webView.loadUrl("https://gemini.google.com");
 
         // Set the WebView as the activity's content view
         setContentView(webView);
