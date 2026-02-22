@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Text, View } from 'react-native';
 
-export default function App() {
+export default function OpenAIChat() {
   const [response, setResponse] = useState(null);
 
   useEffect(() => {
@@ -10,7 +10,7 @@ export default function App() {
     const model = 'gpt-3.5-turbo';
     const chatMessage = [
       {
-        role: 'name of choice',
+        role: 'system',
         content: 'Your content here.',
       },
       {
@@ -33,8 +33,12 @@ export default function App() {
       .then((response) => response.json())
       .then((json) => {
         const responseData = json;
-        const replyMessage = responseData.choices[0].content.trim();
-        setResponse(replyMessage);
+        if (responseData.choices && responseData.choices.length > 0) {
+          const replyMessage = responseData.choices[0].message.content.trim();
+          setResponse(replyMessage);
+        } else {
+          console.error('Invalid response:', responseData);
+        }
       })
       .catch((error) => {
         console.error('Error:', error);
@@ -43,7 +47,7 @@ export default function App() {
 
   return (
     <View>
-      <Text>{response}</Text>
+      <Text>{response ? response : 'Loading...'}</Text>
     </View>
   );
 }
